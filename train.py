@@ -1,5 +1,11 @@
 import ray
 
+# MUSA adapter: import torchada to enable CUDA code to run on Moore Threads GPUs
+try:
+    import torchada
+except ImportError:
+    pass
+
 from slime.ray.placement_group import create_placement_groups, create_rollout_manager, create_training_models
 from slime.utils.arguments import parse_args
 from slime.utils.logging_utils import configure_logger, init_tracking
